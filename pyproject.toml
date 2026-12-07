@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alpha-engine-demo"
+version = "0.1.0"
+description = "Clean-room minimal engineering demo of a strongly-typed LLM-GP alpha search engine on synthetic panel data."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Mingzhen Zhao" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+]
+
+[project.scripts]
+alpha-demo = "alpha_engine_demo.run_demo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
